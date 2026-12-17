@@ -31,6 +31,76 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+```
+# Base class
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+# Derived class 1
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def getEmployeeDetails(self):
+        print("\n--- Employee Details ---")
+        print("Name         :", self.getName())
+        print("Age          :", self.getAge())
+        print("Employee ID  :", self.employee_id)
+        print("Department   :", self.department)
+
+
+# Derived class 2
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def getPatientDetails(self):
+        print("\n--- Patient Details ---")
+        print("Name         :", self.getName())
+        print("Age          :", self.getAge())
+        print("Patient ID   :", self.patient_id)
+        print("Disease      :", self.disease)
+
+
+# Get employee input
+print("Enter Employee Details")
+e_name = input("Name: ")
+e_age = int(input("Age: "))
+e_id = input("Employee ID: ")
+e_dept = input("Department: ")
+
+# Get patient input
+print("\nEnter Patient Details")
+p_name = input("Name: ")
+p_age = int(input("Age: "))
+p_id = input("Patient ID: ")
+p_disease = input("Disease: ")
+
+# Create objects
+emp = Employee(e_name, e_age, e_id, e_dept)
+pat = Patient(p_name, p_age, p_id, p_disease)
+
+# Display details
+emp.getEmployeeDetails()
+pat.getPatientDetails()
+```
+## Output
+<img width="493" height="614" alt="image" src="https://github.com/user-attachments/assets/26cac186-6445-49c8-8fcb-aae9b87e913c" />
+
+## Result
+Successfully wrote a Python program that uses **Hierarchical Inheritance** to input and display **Employee** and **Patient** details.
+
 
